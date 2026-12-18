@@ -1,0 +1,7 @@
+{
+  "prizes": [
+    {"id": "sticker-santa", "name": "สติกเกอร์ซานต้า", "image": "santa.png", "stock": 20, "weight": 10},
+    {"id": "candy-cane", "name": "ลูกกวาด", "image": "cane.png", "stock": 50, "weight": 30},
+    {"id": "tiny-toy", "name": "ของเล่นจิ๋ว", "image": "toy.png", "stock": 10, "weight": 5}
+  ]
+}

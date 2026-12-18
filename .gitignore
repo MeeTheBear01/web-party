@@ -35,6 +35,9 @@ Unreal/DerivedDataCache/
 Unreal/.vs/
 Unreal/.vsconfig
 
+# Unused 50MB ocean_wave skeletal asset (replaced by SM_OceanGrid + M_RealOcean)
+Unreal/Content/Models/Ocean/
+
 # Cloned Pixel Streaming Infrastructure (clone UE5.5 branch per docs/SETUP.md)
 PixelStreamingInfrastructure/
 scripts/gs_names.txt

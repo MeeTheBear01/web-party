@@ -1,0 +1,6 @@
+Boat and fish models are from Kenney (kenney.nl), CC0 1.0 public domain.
+Redistributed GLB files via the Watercraft Kit and Survival Kit.
+Commercial use is allowed. Attribution is not required.
+
+fisher-boy.glb — stylized chibi angler for this game (blender/fisher-boy.blend, scripts/blender_fisher_boy.py). Legacy generator: scripts/generate-fisher-boy.mjs.
+Inspired by in-house concept art; not a rip of external artwork.
