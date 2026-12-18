@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,560;7..72,680&family=Outfit:wght@400;560&display=swap');
+
+.bench {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) 1fr;
+  background: #d5e3f0;
+  color: #1b3044;
+  font-family: Outfit, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.clipboard {
+  overflow: auto;
+  padding: 1.25rem 1.2rem 2rem 1rem;
+  background: #f7fafc;
+  border-right: 8px solid #2768d1;
+}
+
+.clipboard h1 {
+  margin: 0;
+  font-family: Literata, Palatino, 'Palatino Linotype', serif;
+  font-size: 1.85rem;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.lede {
+  margin: 0.4rem 0 1rem;
+  max-width: 28ch;
+}
+
+.clipboard fieldset {
+  border: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.clipboard legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  font-weight: 560;
+}
+
+.clips,
+.expressions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.7rem;
+}
+
+.clips button,
+.expressions button,
+.clipboard .text-button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  min-height: 44px;
+  padding: 0.35rem 0.05rem;
+  cursor: pointer;
+}
+
+.clips button[aria-pressed='true'],
+.expressions button[aria-pressed='true'] {
+  border-bottom-color: #2768d1;
+  color: #174e9e;
+}
+
+.clipboard button:focus-visible,
+.clipboard input:focus-visible {
+  outline: 2px solid #174e9e;
+  outline-offset: 3px;
+}
+
+.clipboard label {
+  display: grid;
+  gap: 0.2rem;
+  margin-bottom: 0.65rem;
+}
+
+.clipboard input[type='range'] {
+  accent-color: #2768d1;
+  width: 100%;
+  min-height: 44px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+}
+
+.check input {
+  accent-color: #2768d1;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.stage {
+  height: 100%;
+  min-height: 16rem;
+  position: relative;
+}
+
+.stage canvas {
+  display: block;
+}
+
+.load-error {
+  margin: 1rem;
+  padding: 0.8rem 1rem;
+  background: #fff4e8;
+  color: #6a3410;
+}
+
+@media (max-width: 800px) {
+  .bench {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(16rem, 1fr);
+  }
+
+  .clipboard {
+    max-height: 46dvh;
+    border-right: 0;
+    border-bottom: 8px solid #2768d1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clipboard button {
+    transition: none;
+  }
+}

@@ -1,0 +1,91 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --tv-scale: 1;
+  --overlay-pad-y: 1.5rem;
+  --overlay-pad-x: 2rem;
+  --cards-max-w: 1100px;
+  --center-max-w: 520px;
+  --prize-max-w: 720px;
+  --pin-grid-max: 220px;
+  --touch-target: 48px;
+  --card-radius: 20px;
+  --panel-radius: 24px;
+}
+
+html {
+  /* Scales body/rem UI from phone to 4K TV without tiny text on HDMI mirror */
+  font-size: clamp(16px, 0.42vw + 14px, 28px);
+}
+
+/* Large landscape (small TV, projector, tablet docked) */
+@media (min-width: 1280px) {
+  :root {
+    --tv-scale: 1.12;
+    --overlay-pad-y: 1.75rem;
+    --overlay-pad-x: 2.5rem;
+    --cards-max-w: 1200px;
+    --center-max-w: 560px;
+    --prize-max-w: 840px;
+    --pin-grid-max: 260px;
+    --touch-target: 56px;
+  }
+
+  html {
+    font-size: clamp(17px, 0.55vw + 10px, 24px);
+  }
+}
+
+/* 1080p TV (1920×1080) — auto “โหมดทีวี” via viewport width */
+@media (min-width: 1920px) {
+  :root {
+    --tv-scale: 1.28;
+    --overlay-pad-y: 2.25rem;
+    --overlay-pad-x: 3rem;
+    --cards-max-w: min(88vw, 1680px);
+    --center-max-w: min(42vw, 780px);
+    --prize-max-w: min(70vw, 1100px);
+    --pin-grid-max: min(22vmin, 380px);
+    --touch-target: 64px;
+    --card-radius: 24px;
+    --panel-radius: 28px;
+  }
+
+  html {
+    font-size: clamp(18px, 1.05vw, 26px);
+  }
+}
+
+/* 4K TV (3840×2160) and ultrawide */
+@media (min-width: 2560px) {
+  :root {
+    --tv-scale: 1.45;
+    --overlay-pad-y: 2.75rem;
+    --overlay-pad-x: 3.5rem;
+    --cards-max-w: min(85vw, 2000px);
+    --center-max-w: min(38vw, 900px);
+    --prize-max-w: min(65vw, 1280px);
+    --pin-grid-max: min(20vmin, 480px);
+    --touch-target: 80px;
+    --card-radius: 28px;
+    --panel-radius: 32px;
+  }
+
+  html {
+    font-size: clamp(20px, 0.75vw, 28px);
+  }
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #070f1f;
+  overflow: hidden;
+}

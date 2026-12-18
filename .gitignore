@@ -1,0 +1,40 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Next.js
+Web/.next/
+Web/out/
+
+# Unreal Engine 5.9 build & cache
+Unreal/Binaries/
+Unreal/Intermediate/
+Unreal/Saved/
+Unreal/DerivedDataCache/
+Unreal/.vs/
+Unreal/.vsconfig
+
+# Cloned Pixel Streaming Infrastructure (clone UE5.5 branch per docs/SETUP.md)
+PixelStreamingInfrastructure/
+scripts/gs_names.txt

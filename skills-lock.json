@@ -1,0 +1,37 @@
+{
+  "skills": {
+    "mcp-for-blender": {
+      "commit": "368f9b6375e50fab1b2900e3884322146c3fc7bd",
+      "computedHash": "cbda14dc9bbe8479b960df0ad3a7c7b57e2b729a975b97623fd2421eeaf698e4",
+      "installMode": "copy",
+      "skillPath": "skills/mcp-for-blender/SKILL.md",
+      "source": "mulosbron/game-dev-skills",
+      "sourceType": "github"
+    },
+    "polyhaven": {
+      "commit": "25fd2401727d1f83ddc639b4a5cffae7e99b21fd",
+      "computedHash": "aa3989f40b238174a0a3940bbe6df1f12cd933db7a0418e1d930be727a26d4c5",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "MaksPyn/polyhaven-skill",
+      "sourceType": "github"
+    },
+    "tencent-hunyuan3d": {
+      "commit": "8c85352d5d75d4dcbe58480bd138e37b9742bab1",
+      "computedHash": "a0f614015a8f19d271058b33be6f9d2ddc041a8672ec04c63eef99bec3ac30e1",
+      "installMode": "copy",
+      "skillPath": "skills/providers/3d-generation/tencent-hunyuan3d/SKILL.md",
+      "source": "calesthio/generative-media-skills",
+      "sourceType": "github"
+    },
+    "unirig": {
+      "commit": "368f9b6375e50fab1b2900e3884322146c3fc7bd",
+      "computedHash": "c7ce6cdb77e472fdec11f5c5c82287c4107e806a1f47de7eb28839b345f0ab65",
+      "installMode": "copy",
+      "skillPath": "skills/unirig/SKILL.md",
+      "source": "mulosbron/game-dev-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
