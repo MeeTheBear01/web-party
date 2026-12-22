@@ -1,0 +1,12 @@
+{
+  "source": "Tripo Studio",
+  "workspace_task_id": "626641a4-2d7e-4a61-b2cf-230a21b8a733",
+  "asset_id": "f5e19a4b-6e6b-4696-a3d5-a9b5faa25dc9",
+  "studio_url": "https://studio.tripo3d.ai/workspace/texture/a-young-female-character-wearing-a-blue-and-white-baseball-cap-with-a-626641a4-2d7e-4a61-b2cf-230a21b8a733",
+  "public_page": "https://studio.tripo3d.ai/3d-model/a-young-female-character-wearing-a-blue-and-white-baseball-cap-with-a-626641a4-2d7e-4a61-b2cf-230a21b8a733",
+  "local_file": "tripo_girl_626641a4_meshopt.glb",
+  "runtime_file": "public/models/character/character-girl.glb",
+  "format": "glb (EXT_meshopt_compression, PBR, Mixamo rig)",
+  "downloaded_at": "2026-12-11",
+  "note": "Rigged viewer CDN URL; signed link may expire. Re-export from Tripo if the file is missing. Used as the right-hand player."
+}

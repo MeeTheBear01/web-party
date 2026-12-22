@@ -1,0 +1,6 @@
+polyhaven-assets/
+*.part
+.DS_Store
+Thumbs.db
+node_modules/
+coverage/

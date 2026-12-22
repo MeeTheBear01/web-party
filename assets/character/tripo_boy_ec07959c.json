@@ -1,0 +1,11 @@
+{
+  "source": "Tripo Studio",
+  "workspace_task_id": "ec07959c-b0f8-4aa4-bb0f-ab62e24063f4",
+  "asset_id": "0c618aa4-450b-414c-a0a0-ad778385995f",
+  "studio_url": "https://studio.tripo3d.ai/workspace/generate/ec07959c-b0f8-4aa4-bb0f-ab62e24063f4",
+  "public_page": "https://studio.tripo3d.ai/3d-model/a-young-boy-character-wearing-a-blue-and-white-cap-with-a-fish-emblem-ec07959c-b0f8-4aa4-bb0f-ab62e24063f4",
+  "local_file": "tripo_boy_ec07959c_meshopt.glb",
+  "format": "glb (EXT_meshopt_compression, PBR)",
+  "downloaded_at": "2026-12-11",
+  "note": "Viewer CDN URL; signed link may expire. Re-export from Tripo if the file is missing."
+}

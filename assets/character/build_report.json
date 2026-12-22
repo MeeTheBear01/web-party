@@ -1,0 +1,112 @@
+{
+  "triangles": 29874,
+  "vertices": 15551,
+  "bones": 50,
+  "missing_bones": [],
+  "shape_keys": {
+    "Blink_Left": 0.0534,
+    "Blink_Right": 0.0534,
+    "Smile": 0.0209,
+    "Mouth_Open": 0.0242,
+    "Happy": 0.0177,
+    "Sad": 0.0177,
+    "Angry": 0.0216,
+    "Surprised": 0.024
+  },
+  "clips": [
+    "Idle",
+    "Walk",
+    "Run",
+    "Jump",
+    "Wave",
+    "Celebrate",
+    "Look_Around",
+    "Turn_Left",
+    "Turn_Right"
+  ],
+  "ik": {
+    "tests": [
+      {
+        "bone": "LeftLowerArm",
+        "moved": 0.16,
+        "pole_angle": 0.0
+      },
+      {
+        "bone": "RightLowerArm",
+        "moved": 0.16,
+        "pole_angle": 3.142
+      },
+      {
+        "bone": "LeftLowerLeg",
+        "moved": 0.16,
+        "pole_angle": 0.0
+      },
+      {
+        "bone": "RightLowerLeg",
+        "moved": 0.16,
+        "pole_angle": 0.0
+      }
+    ]
+  },
+  "feet": [
+    {
+      "frame": 1,
+      "left": [
+        -0.0804,
+        -0.2595,
+        0.117
+      ],
+      "right": [
+        0.1565,
+        0.1172,
+        0.0554
+      ]
+    },
+    {
+      "frame": 9,
+      "left": [
+        -0.0928,
+        -0.0799,
+        0.0599
+      ],
+      "right": [
+        0.2532,
+        -0.0905,
+        0.1468
+      ]
+    },
+    {
+      "frame": 17,
+      "left": [
+        -0.1019,
+        0.1273,
+        0.0515
+      ],
+      "right": [
+        0.1042,
+        -0.267,
+        0.1172
+      ]
+    },
+    {
+      "frame": 25,
+      "left": [
+        0.0244,
+        -0.0986,
+        0.1339
+      ],
+      "right": [
+        0.1211,
+        -0.0906,
+        0.0615
+      ]
+    }
+  ],
+  "deform": {
+    "hand": 0.1296,
+    "shoulder": 0.0,
+    "ok": true
+  },
+  "glb": "C:\\Users\\teeth\\OneDrive\\Documents\\Game_switch\\web-party\\public\\models\\character\\character.glb",
+  "blend": "C:\\Users\\teeth\\OneDrive\\Documents\\Game_switch\\web-party\\assets\\character\\character_master.blend"
+}
