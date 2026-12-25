@@ -18,6 +18,7 @@ import {
   FishActionCue,
   FishCatchBanner,
   FishCatchPop,
+  FishDepthHdgBar,
   FishHowToStrip,
   FishReelGauge,
   FishScoreBadge,
@@ -409,7 +410,10 @@ export default function App() {
                 count={hud.lanes[PlayerId.LEFT].score}
                 combo={hud.lanes[PlayerId.LEFT].combo}
                 popKey={fishBadgePop.left}
+                playerLabel="P1"
+                playerName="PLAYER 1"
               />
+              <FishDepthHdgBar headingRad={hud.lanes[PlayerId.LEFT].heading} />
             </div>
             <div className="hud hud-split right hud-fish">
               <FishScoreBadge
@@ -417,7 +421,10 @@ export default function App() {
                 count={hud.lanes[PlayerId.RIGHT].score}
                 combo={hud.lanes[PlayerId.RIGHT].combo}
                 popKey={fishBadgePop.right}
+                playerLabel="P2"
+                playerName="PLAYER 2"
               />
+              <FishDepthHdgBar headingRad={hud.lanes[PlayerId.RIGHT].heading} />
             </div>
             {(() => {
               const l = hud.lanes[PlayerId.LEFT]

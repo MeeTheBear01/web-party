@@ -65,15 +65,19 @@ export function useJoyConGyro(onPacket: (packet: GamepadBridgePacket) => void) {
         const gx = ev.data.getInt16(18, true)
         const gy = ev.data.getInt16(20, true)
         const gz = ev.data.getInt16(22, true)
-        const gyroSwing = Math.abs(gx) + Math.abs(gy) + Math.abs(gz) > 9500
+        const gyroMag = Math.abs(gx) + Math.abs(gy) + Math.abs(gz)
+        const gyroSwing = gyroMag > 9500
+        const swingPower = gyroSwing
+          ? Math.max(0.35, Math.min(1, (gyroMag - 9500) / 22000))
+          : 0
 
-        const actionPressed =
+        const buttonAction =
           (btnRight & 0x08) !== 0 || // A
           (btnRight & 0x04) !== 0 || // B
           (btnLeft & 0x02) !== 0 || // Down
           (btnRight & 0x80) !== 0 || // ZR
-          (btnLeft & 0x80) !== 0 || // ZL
-          gyroSwing
+          (btnLeft & 0x80) !== 0 // ZL
+        const actionPressed = buttonAction || gyroSwing
 
         const cancelPressed = (btnShared & 0x02) !== 0 || (btnShared & 0x01) !== 0
         const camPressed = (btnRight & 0x01) !== 0 || (btnLeft & 0x01) !== 0
@@ -89,7 +93,7 @@ export function useJoyConGyro(onPacket: (packet: GamepadBridgePacket) => void) {
           cancel: cancelPressed,
           hook: actionPressed,
           toggleCamera: camPressed,
-          reel: gyroSwing ? 1 : 0,
+          reel: gyroSwing ? swingPower : (buttonAction ? 0.55 : 0),
           tension: 0,
         })
       }

@@ -59,6 +59,7 @@ public:
 
     virtual void BeginPlay() override;
     virtual void SetupInputComponent() override;
+    virtual void PlayerTick(float DeltaTime) override;
 
     /** Applies a browser GamepadBridgePacket exclusively to this controller's pawn. */
     UFUNCTION(BlueprintCallable, Category = "PixelStreaming|Input")
@@ -114,4 +115,6 @@ private:
     bool bPrevCancel = false;
     bool bPrevHook = false;
     bool bPrevToggleCamera = false;
+    bool bPrevP1MoveActive = false;
+    bool bPrevP2MoveActive = false;
 };

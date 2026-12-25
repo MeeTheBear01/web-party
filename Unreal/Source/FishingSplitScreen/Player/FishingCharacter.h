@@ -49,6 +49,12 @@ public:
     UFUNCTION(BlueprintPure, Category = "Fishing")
     UFishingComponent* GetFishingComponent() const { return FishingComponent; }
 
+    static float SampleGerstnerWaveZ(const FVector2D& WorldXY, float TimeSec);
+
+    UFUNCTION(BlueprintPure, Category = "Fishing")
+    FVector GetRodTipWorldLocation() const;
+    FVector GetBobberWorldLocation() const;
+
     UFishingRodComponent* GetRodComponent() const { return RodComponent; }
     UFishingLineComponent* GetLineComponent() const { return LineComponent; }
     UFishingInventoryComponent* GetInventoryComponent() const { return InventoryComponent; }
@@ -132,9 +138,32 @@ private:
 
     float TargetArmLength = 420.0f;
     FVector ThirdPersonSocketOffset = FVector(0.0f, 0.0f, 55.0f);
-    FVector FirstPersonSocketOffset = FVector(12.0f, 0.0f, 68.0f);
+    FVector FirstPersonSocketOffset = FVector(65.0f, 0.0f, 110.0f);
     FVector SafeDeckLocation = FVector(-400.0f, 0.0f, 160.0f);
     bool bHasSafeDeckLocation = false;
 
-    static float SampleGerstnerWaveZ(const FVector2D& WorldXY, float TimeSec);
+    // Cinematic fishing camera state + skeletal animations
+    FVector FishingSocketOffset = FVector(65.0f, 0.0f, 55.0f);
+    float FishingArmLength = 520.0f;
+    bool bWasInFishingCamera = false;
+    uint8 LastAnimState = 255;
+    int32 LastPullActionSeen = 0;
+    float PullKickAmount = 0.0f;
+
+    UPROPERTY()
+    TObjectPtr<class UAnimSequence> AnimIdle;
+    UPROPERTY()
+    TObjectPtr<class UAnimSequence> AnimCast;
+    UPROPERTY()
+    TObjectPtr<class UAnimSequence> AnimFishIdle;
+    UPROPERTY()
+    TObjectPtr<class UAnimSequence> AnimBite;
+    UPROPERTY()
+    TObjectPtr<class UAnimSequence> AnimReel;
+    UPROPERTY()
+    TObjectPtr<class UAnimSequence> AnimCatch;
+    UPROPERTY()
+    TObjectPtr<class UAnimSequence> AnimCelebrate;
+
+    void UpdateFishingAnimationAndCamera(float DeltaTime);
 };

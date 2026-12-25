@@ -28,6 +28,9 @@ public:
     void RequestCastOrStrike();
 
     UFUNCTION(BlueprintCallable, Category = "Fishing")
+    void RequestCastWithStrength(float CastStrength);
+
+    UFUNCTION(BlueprintCallable, Category = "Fishing")
     void RequestHook();
 
     UFUNCTION(BlueprintCallable, Category = "Fishing")
@@ -57,6 +60,24 @@ public:
     UFUNCTION(BlueprintPure, Category = "Fishing")
     FCaughtFishRecord GetActiveFishRecord() const { return ActiveFish; }
 
+    UFUNCTION(BlueprintPure, Category = "Fishing")
+    bool IsRoundCompleted() const { return bRoundCompleted; }
+
+    UFUNCTION(BlueprintPure, Category = "Fishing")
+    FText GetLockedRewardLabel() const { return LockedRewardLabel; }
+
+    UFUNCTION(BlueprintPure, Category = "Fishing")
+    int32 GetPullsRemaining() const;
+
+    UFUNCTION(BlueprintPure, Category = "Fishing|Fight")
+    int32 GetPullActionCount() const { return PullActionCount; }
+
+    UFUNCTION(BlueprintPure, Category = "Fishing|Fight")
+    bool WasLastPullGood() const { return bLastPullGood; }
+
+    UFUNCTION(BlueprintPure, Category = "Fishing")
+    float GetCastDistance() const { return CastDistance; }
+
     UPROPERTY(BlueprintAssignable, Category = "Fishing|Events")
     FOnFishingStateChanged OnFishingStateChanged;
 
@@ -77,13 +98,24 @@ protected:
     float CelebrateDuration = 8.0f;
 
     UPROPERTY(EditDefaultsOnly, Category = "Fishing|Fight")
-    float FightStartProgress = 0.25f;
+    float FightStartProgress = 0.12f;
 
     UPROPERTY(EditDefaultsOnly, Category = "Fishing|Fight")
-    float FightGoodPullGain = 0.42f;
+    float FightGoodPullGain = 0.18f;
 
     UPROPERTY(EditDefaultsOnly, Category = "Fishing|Fight")
-    float FightBadPullTension = 0.34f;
+    float FightBadPullTension = 0.22f;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fishing|Reward")
+    bool bSingleRoundLockedMode = true;
+
+    // Placeholder locked reward — replace with real prize table later
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Fishing|Reward")
+    FText LockedRewardLabel = FText::FromString(TEXT("[LOCKED PRIZE PLACEHOLDER]"));
+
+    bool bRoundCompleted = false;
+    int32 PullActionCount = 0;
+    bool bLastPullGood = true;
 
 private:
     void SetState(EFishingState NewState);
@@ -107,6 +139,7 @@ private:
     float PendingReelAxis = 0.0f;
     float PendingTensionAxis = 0.0f;
     bool bPrevReelActive = false;
+    float CastDistance = 620.0f;
 
     FCaughtFishRecord ActiveFish;
 };

@@ -93,6 +93,7 @@ export type HudSnapshot =
           score: number
           combo: number
           cue: FishCue | null
+          heading: number
           casting: boolean
           fight: FishFightHud | null
           caught: { kind: FishKind; weightKg: number } | null
@@ -173,6 +174,7 @@ export function buildHudSnapshot(rt: PlayRuntime): HudSnapshot {
             score: rt.fish.lanes[PlayerId.LEFT].score,
             combo: rt.fish.lanes[PlayerId.LEFT].combo,
             cue: fishCueForLane(rt.fish.lanes[PlayerId.LEFT], rt.fish.elapsedMs),
+            heading: rt.fish.lanes[PlayerId.LEFT].heading,
             casting: rt.fish.lanes[PlayerId.LEFT].casting,
             fight: fightHud(rt.fish.lanes[PlayerId.LEFT]),
             caught: caughtHud(rt.fish.lanes[PlayerId.LEFT]),
@@ -182,6 +184,7 @@ export function buildHudSnapshot(rt: PlayRuntime): HudSnapshot {
             score: rt.fish.lanes[PlayerId.RIGHT].score,
             combo: rt.fish.lanes[PlayerId.RIGHT].combo,
             cue: fishCueForLane(rt.fish.lanes[PlayerId.RIGHT], rt.fish.elapsedMs),
+            heading: rt.fish.lanes[PlayerId.RIGHT].heading,
             casting: rt.fish.lanes[PlayerId.RIGHT].casting,
             fight: fightHud(rt.fish.lanes[PlayerId.RIGHT]),
             caught: caughtHud(rt.fish.lanes[PlayerId.RIGHT]),

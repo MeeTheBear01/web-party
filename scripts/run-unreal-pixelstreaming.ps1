@@ -12,7 +12,7 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = Resolve-Path (Join-Path $PSScriptRoot "..\Unreal")
 $UProject = Join-Path $ProjectRoot "FishingSplitScreen.uproject"
 $GameExe = Join-Path $ProjectRoot "Binaries\Win64\FishingSplitScreen.exe"
-$EditorCmd = "C:\Users\teeth\Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
+$EditorCmd = Join-Path $env:USERPROFILE "Epic Games\UE_5.9\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"
 
 if ($Cook) {
     if (-not (Test-Path $EditorCmd)) {

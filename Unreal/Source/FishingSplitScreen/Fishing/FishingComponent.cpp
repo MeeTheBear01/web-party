@@ -61,13 +61,11 @@ void UFishingComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
             TimingBarDir = 1.0f;
         }
 
-        // Passive decay keeps tension engaging while LT/L2 steadies line tension.
-        if (PendingTensionAxis > 0.25f)
+        // Gentle passive recovery + stronger steadying when holding LT/L2
+        if (UFishingLineComponent* Line = GetOwner()->FindComponentByClass<UFishingLineComponent>())
         {
-            if (UFishingLineComponent* Line = GetOwner()->FindComponentByClass<UFishingLineComponent>())
-            {
-                Line->AddTension(-0.22f * DeltaTime);
-            }
+            const float DecayRate = (PendingTensionAxis > 0.25f) ? -0.26f : -0.10f;
+            Line->AddTension(DecayRate * DeltaTime);
         }
         break;
 
@@ -86,12 +84,16 @@ void UFishingComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
                 }
             }
             OnFishCaught.Broadcast(ActiveFish);
+            if (bSingleRoundLockedMode)
+            {
+                bRoundCompleted = true;
+            }
             SetState(EFishingState::SUCCESS);
         }
         break;
 
     case EFishingState::SUCCESS:
-        if (StateTimer >= CelebrateDuration)
+        if (!bSingleRoundLockedMode && StateTimer >= CelebrateDuration)
         {
             // After 8s celebration, reset so player must re-cast.
             ResetToIdle();
@@ -106,12 +108,24 @@ void UFishingComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAct
 
 void UFishingComponent::RequestCastOrStrike()
 {
+    RequestCastWithStrength(0.50f);
+}
+
+void UFishingComponent::RequestCastWithStrength(float CastStrength)
+{
+    if (bSingleRoundLockedMode && bRoundCompleted)
+    {
+        return;
+    }
+
     if (State == EFishingState::IDLE)
     {
+        const float ClampedStrength = FMath::Clamp(CastStrength, 0.0f, 1.0f);
+        CastDistance = FMath::Lerp(420.0f, 1150.0f, ClampedStrength);
         if (UFishingLineComponent* Line = GetOwner()->FindComponentByClass<UFishingLineComponent>())
         {
             const FVector Forward = GetOwner()->GetActorForwardVector();
-            const FVector CastTarget = GetOwner()->GetActorLocation() + Forward * 850.0f;
+            const FVector CastTarget = GetOwner()->GetActorLocation() + Forward * CastDistance;
             Line->CastTo(CastTarget);
         }
         SetState(EFishingState::CASTING);
@@ -143,6 +157,11 @@ void UFishingComponent::RequestHook()
 
 void UFishingComponent::RequestCancel()
 {
+    if (bSingleRoundLockedMode && bRoundCompleted)
+    {
+        return;
+    }
+
     if (State != EFishingState::IDLE)
     {
         ResetToIdle();
@@ -188,10 +207,10 @@ void UFishingComponent::PrepareNextFish()
     ActiveFish.WeightKg = GetSpeciesWeightKg(ActiveFish.Species);
     ActiveFish.CaughtAtWorldSeconds = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0f;
 
-    WaitDuration = FMath::FRandRange(1.8f, 3.6f);
+    WaitDuration = FMath::FRandRange(2.0f, 3.8f);
     TimingZoneCenter = FMath::FRandRange(0.24f, 0.76f);
-    TimingZoneWidth = FMath::Clamp(0.28f - SpeciesIdx * 0.014f, 0.16f, 0.28f);
-    TimingBarSpeed = 1.05f + SpeciesIdx * 0.09f;
+    TimingZoneWidth = FMath::Clamp(0.26f - SpeciesIdx * 0.010f, 0.16f, 0.26f);
+    TimingBarSpeed = 0.88f + SpeciesIdx * 0.07f;
 }
 
 void UFishingComponent::ResetToIdle()
@@ -219,10 +238,14 @@ void UFishingComponent::EvaluatePullAction()
 
     if (bInSweetSpot)
     {
+        ++PullActionCount;
+        bLastPullGood = true;
         FightProgress = FMath::Clamp(FightProgress + FightGoodPullGain, 0.0f, 1.0f);
+        // Shift the sweet-spot slightly after each pull for rhythmic multi-pull gameplay
+        TimingZoneCenter = FMath::FRandRange(0.20f, 0.80f);
         if (Rod)
         {
-            Rod->SetBendRatio(0.55f);
+            Rod->SetBendRatio(0.45f + FightProgress * 0.45f);
         }
         if (FightProgress >= 1.0f)
         {
@@ -231,10 +254,16 @@ void UFishingComponent::EvaluatePullAction()
     }
     else
     {
+        ++PullActionCount;
+        bLastPullGood = false;
+        if (bSingleRoundLockedMode)
+        {
+            FightProgress = FMath::Clamp(FightProgress - 0.06f, FightStartProgress, 1.0f);
+        }
         if (Line)
         {
             Line->AddTension(FightBadPullTension);
-            if (Line->IsSnapped())
+            if (!bSingleRoundLockedMode && Line->IsSnapped())
             {
                 if (const APawn* OwnerPawn = Cast<APawn>(GetOwner()))
                 {
@@ -252,6 +281,12 @@ void UFishingComponent::EvaluatePullAction()
             Rod->SetBendRatio(0.95f);
         }
     }
+}
+
+int32 UFishingComponent::GetPullsRemaining() const
+{
+    if (FightGoodPullGain <= KINDA_SMALL_NUMBER) return 0;
+    return FMath::Max(0, FMath::CeilToInt((1.0f - FightProgress) / FightGoodPullGain));
 }
 
 float UFishingComponent::GetSpeciesWeightKg(EFishSpecies Species)
